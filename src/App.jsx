@@ -12,7 +12,10 @@ import {
   ArrowUp,
 } from "lucide-react";
 
-// ANIMASI SAAT SCROLL
+// ========================================
+// SCROLL REVEAL ANIMATION
+// ========================================
+
 function useScrollReveal() {
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -35,6 +38,10 @@ function useScrollReveal() {
   }, []);
 }
 
+// ========================================
+// DATA
+// ========================================
+
 const skills = [
   "HTML",
   "CSS",
@@ -50,10 +57,17 @@ const projects = [
   {
     number: "01",
     name: "Sania Collection",
-    type: "E-commerce platform",
+    type: "Full-Stack E-commerce & Delivery Platform",
     description:
-      "Proyek e-commerce untuk menampilkan katalog produk dan mengelola alur belanja. Studi kasus ini akan dilengkapi detail arsitektur, fitur yang sudah selesai, dan dokumentasi teknis.",
-    tags: ["React", "Node.js", "JavaScript"],
+      "A full-stack e-commerce platform featuring product catalog, shopping cart, checkout, QRIS payment integration through GoPay Merchant, and a custom payment management system. Includes an admin dashboard for product, inventory, order, payment, and flash sale management, plus SasaMove courier management with real-time location sharing, delivery tracking, courier balance, and withdrawal features.",
+    tags: [
+      "React",
+      "Vite",
+      "Node.js",
+      "SQLite",
+      "QRIS",
+      "Real-time Tracking",
+    ],
     status: "Featured project",
   },
   {
@@ -105,6 +119,10 @@ const navigation = [
   { name: "Contact", icon: Mail },
 ];
 
+// ========================================
+// REUSABLE COMPONENT
+// ========================================
+
 function Arrow() {
   return (
     <ArrowUpRight
@@ -115,10 +133,273 @@ function Arrow() {
   );
 }
 
+// ========================================
+// PROJECT ARCHITECTURE
+// ========================================
+
+function ProjectArchitecture() {
+  return (
+    <div className="project-architecture">
+      <div className="architecture-heading">
+        <span>01 / SYSTEM OVERVIEW</span>
+
+        <h4>Project Architecture</h4>
+
+        <p>
+          A connected e-commerce ecosystem powered by
+          a shared backend and database.
+        </p>
+      </div>
+
+      <div className="architecture-clients">
+        <div className="architecture-card">
+          <span>01</span>
+          <h5>Storefront</h5>
+          <p>React + Vite</p>
+        </div>
+
+        <div className="architecture-card">
+          <span>02</span>
+          <h5>Admin Dashboard</h5>
+          <p>Management System</p>
+        </div>
+
+        <div className="architecture-card">
+          <span>03</span>
+          <h5>SasaMove</h5>
+          <p>Courier System</p>
+        </div>
+      </div>
+
+      <div className="architecture-connector">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div className="architecture-backend">
+        <span>BACKEND LAYER</span>
+        <h5>Node.js</h5>
+        <p>Shared Backend</p>
+      </div>
+
+      <div className="architecture-connector single">
+        <span></span>
+      </div>
+
+      <div className="architecture-database">
+        <span>DATABASE</span>
+        <h5>SQLite</h5>
+      </div>
+
+      <div className="architecture-payment">
+        <span>PAYMENT INTEGRATION</span>
+        <h5>QRIS · GoPay Merchant</h5>
+      </div>
+    </div>
+  );
+}
+
+// ========================================
+// PROJECT HIGHLIGHTS
+// ========================================
+
+function ProjectHighlights() {
+  return (
+    <div className="project-highlights">
+      <div className="highlight-item">
+        <span>01 / STOREFRONT</span>
+        <h4>E-commerce Experience</h4>
+        <p>
+          Product catalog, shopping cart, checkout,
+          and QRIS payment integration.
+        </p>
+      </div>
+
+      <div className="highlight-item">
+        <span>02 / ADMIN</span>
+        <h4>Business Management</h4>
+        <p>
+          Product, inventory, order, payment,
+          and flash sale management.
+        </p>
+      </div>
+
+      <div className="highlight-item">
+        <span>03 / COURIER</span>
+        <h4>SasaMove Operations</h4>
+        <p>
+          Courier accounts, order handling,
+          balance management, and withdrawals.
+        </p>
+      </div>
+
+      <div className="highlight-item">
+        <span>04 / TRACKING</span>
+        <h4>Delivery Tracking</h4>
+        <p>
+          Customers can track delivery progress
+          and courier location.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+
+function TechnicalChallenges() {
+  const challenges = [
+    {
+      number: "01",
+      title: "Shared Backend Architecture",
+      challenge:
+        "Connecting the customer storefront, admin dashboard, and courier system into one integrated application.",
+      solution:
+        "Built a centralized Node.js backend with a shared SQLite database to support all three applications.",
+      label: "BACKEND ARCHITECTURE",
+    },
+    {
+      number: "02",
+      title: "Real-Time Delivery Tracking",
+      challenge:
+        "Allowing customers to monitor delivery progress and courier location.",
+      solution:
+        "Developed a delivery tracking system that shares courier location with customers.",
+      label: "REAL-TIME TRACKING",
+    },
+    {
+      number: "03",
+      title: "QRIS Payment Integration",
+      challenge:
+        "Integrating QRIS payments with a custom payment management system.",
+      solution:
+        "Connected the payment system to GoPay Merchant to support QRIS transactions.",
+      label: "PAYMENT INTEGRATION",
+    },
+  ];
+
+  return (
+    <div className="technical-challenges">
+      <div className="challenges-heading">
+        <span>PROBLEM SOLVING</span>
+        <h4>Technical Challenges & Solutions</h4>
+        <p>
+          Key engineering challenges and the solutions implemented
+          while building Sania Collection.
+        </p>
+      </div>
+
+      <div className="challenges-list">
+        {challenges.map((item) => (
+          <article className="challenge-card" key={item.number}>
+            <div className="challenge-top">
+              <span>{item.number}</span>
+              <span>{item.label}</span>
+            </div>
+
+            <h5>{item.title}</h5>
+
+            <div className="challenge-section">
+              <span>THE CHALLENGE</span>
+              <p>{item.challenge}</p>
+            </div>
+
+            <div className="challenge-section solution">
+              <span>THE SOLUTION</span>
+              <p>{item.solution}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
+function ProjectDevelopmentStatus() {
+  const developmentAreas = [
+    {
+      number: "01",
+      title: "Customer Storefront",
+      description:
+        "E-commerce interface, product catalog, shopping cart, and checkout experience.",
+      status: "In Development",
+    },
+    {
+      number: "02",
+      title: "Backend & Database",
+      description:
+        "Node.js backend and SQLite database supporting the connected applications.",
+      status: "In Development",
+    },
+    {
+      number: "03",
+      title: "Admin Dashboard",
+      description:
+        "Product, inventory, order, payment, and flash sale management.",
+      status: "In Development",
+    },
+    {
+      number: "04",
+      title: "Courier System",
+      description:
+        "SasaMove courier operations, delivery tracking, and balance management.",
+      status: "In Development",
+    },
+    {
+      number: "05",
+      title: "Payment Integration",
+      description:
+        "QRIS payment integration through GoPay Merchant and custom payment management.",
+      status: "In Development",
+    },
+  ];
+
+  return (
+    <div className="development-status">
+      <div className="development-heading">
+        <span>PROJECT PROGRESS</span>
+        <h4>Development Status</h4>
+        <p>
+          An overview of the main components currently
+          being developed for Sania Collection.
+        </p>
+      </div>
+
+      <div className="development-list">
+        {developmentAreas.map((area) => (
+          <div className="development-item" key={area.number}>
+            <span className="development-number">
+              {area.number}
+            </span>
+
+            <div className="development-info">
+              <h5>{area.title}</h5>
+              <p>{area.description}</p>
+            </div>
+
+            <span className="development-badge">
+              {area.status}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div className="development-footer">
+        <span className="development-indicator"></span>
+        PROJECT CURRENTLY IN DEVELOPMENT
+      </div>
+    </div>
+  );
+}
+
+// ========================================
+// MAIN APP
+// ========================================
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // AKTIFKAN ANIMASI
   useScrollReveal();
 
   const closeMenu = () => setMenuOpen(false);
@@ -126,6 +407,7 @@ export default function App() {
   return (
     <>
       {/* HEADER */}
+
       <header className="site-header">
         <a
           className="brand"
@@ -134,6 +416,7 @@ export default function App() {
           aria-label="Christian, ke beranda"
         >
           <span className="brand-mark">C.</span>
+
           <span>
             CHRISTIAN<span className="brand-dot">/DEV</span>
           </span>
@@ -181,6 +464,7 @@ export default function App() {
 
       <main>
         {/* HERO */}
+
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
             <div className="eyebrow">
@@ -204,7 +488,10 @@ export default function App() {
             </p>
 
             <div className="hero-actions">
-              <a className="button button-primary" href="#projects">
+              <a
+                className="button button-primary"
+                href="#projects"
+              >
                 Explore my work <Arrow />
               </a>
 
@@ -235,23 +522,35 @@ export default function App() {
                 </div>
 
                 <span>developer.js</span>
-                <span className="code-top-right">•••</span>
+
+                <span className="code-top-right">
+                  •••
+                </span>
               </div>
 
               <div className="code-content">
                 <div>
                   <span className="line-no">01</span>
-                  <span className="syntax-purple">const</span> developer = {"{"}
+                  <span className="syntax-purple">const</span>{" "}
+                  developer = {"{"}
                 </div>
 
                 <div>
                   <span className="line-no">02</span>
-                  &nbsp; name: <span className="syntax-green">"Christian"</span>,
+                  &nbsp; name:{" "}
+                  <span className="syntax-green">
+                    "Christian"
+                  </span>
+                  ,
                 </div>
 
                 <div>
                   <span className="line-no">03</span>
-                  &nbsp; role: <span className="syntax-green">"Full-Stack Developer"</span>,
+                  &nbsp; role:{" "}
+                  <span className="syntax-green">
+                    "Full-Stack Developer"
+                  </span>
+                  ,
                 </div>
 
                 <div>
@@ -261,17 +560,28 @@ export default function App() {
 
                 <div>
                   <span className="line-no">05</span>
-                  &nbsp;&nbsp; <span className="syntax-orange">"Web Apps"</span>,
+                  &nbsp;&nbsp;{" "}
+                  <span className="syntax-orange">
+                    "Web Apps"
+                  </span>
+                  ,
                 </div>
 
                 <div>
                   <span className="line-no">06</span>
-                  &nbsp;&nbsp; <span className="syntax-orange">"E-commerce"</span>,
+                  &nbsp;&nbsp;{" "}
+                  <span className="syntax-orange">
+                    "E-commerce"
+                  </span>
+                  ,
                 </div>
 
                 <div>
                   <span className="line-no">07</span>
-                  &nbsp;&nbsp; <span className="syntax-orange">"APIs"</span>
+                  &nbsp;&nbsp;{" "}
+                  <span className="syntax-orange">
+                    "APIs"
+                  </span>
                 </div>
 
                 <div>
@@ -286,7 +596,9 @@ export default function App() {
 
                 <div className="code-cursor">
                   <span className="line-no">10</span>
-                  <span className="syntax-purple">console</span>
+                  <span className="syntax-purple">
+                    console
+                  </span>
                   .log(developer);
                   <b></b>
                 </div>
@@ -294,7 +606,9 @@ export default function App() {
 
               <div className="code-footer">
                 <span>●</span> READY TO BUILD
-                <span className="code-footer-right">UTF-8</span>
+                <span className="code-footer-right">
+                  UTF-8
+                </span>
               </div>
             </div>
 
@@ -308,11 +622,14 @@ export default function App() {
               Full-stack mindset
             </div>
 
-            <div className="visual-index">01 / 05</div>
+            <div className="visual-index">
+              01 / 05
+            </div>
           </div>
         </section>
 
         {/* INTRO STRIP */}
+
         <section className="intro-strip">
           <div className="section-wrap strip-inner">
             <span>FROM IDEA</span>
@@ -324,6 +641,7 @@ export default function App() {
         </section>
 
         {/* ABOUT */}
+
         <section
           className="content-section section-wrap reveal"
           id="about"
@@ -354,23 +672,36 @@ export default function App() {
             <div className="about-facts">
               <div>
                 <strong>01</strong>
-                <span>Product-minded<br />development</span>
+                <span>
+                  Product-minded
+                  <br />
+                  development
+                </span>
               </div>
 
               <div>
                 <strong>02</strong>
-                <span>Frontend to<br />backend</span>
+                <span>
+                  Frontend to
+                  <br />
+                  backend
+                </span>
               </div>
 
               <div>
                 <strong>03</strong>
-                <span>Continuous<br />learning</span>
+                <span>
+                  Continuous
+                  <br />
+                  learning
+                </span>
               </div>
             </div>
           </div>
         </section>
 
         {/* SKILLS */}
+
         <section
           className="skills-section reveal"
           id="skills"
@@ -412,10 +743,11 @@ export default function App() {
         </section>
 
         {/* PROJECTS */}
+
         <section
-          className="content-section section-wrap reveal"
-          id="projects"
-        >
+  className="content-section section-wrap"
+  id="projects"
+>
           <div className="section-heading heading-row">
             <div>
               <p className="eyebrow">03 — SELECTED WORK</p>
@@ -465,11 +797,52 @@ export default function App() {
                     {project.description}
                   </p>
 
+                  {project.number === "01" && (
+                    <ProjectHighlights />
+                  )}
+
                   <div className="tag-list">
                     {project.tags.map((tag) => (
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>
+
+                  {project.number === "01" && (
+                    <>
+                      <a
+                        className="project-demo-link"
+                        href="https://saniacollection.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Visit Live Website
+                        <ArrowUpRight size={16} />
+                      </a>
+
+                      <div className="project-preview">
+                        <div className="project-preview-header">
+                          <span className="preview-dot"></span>
+                          <span className="preview-dot"></span>
+                          <span className="preview-dot"></span>
+
+                          <span className="preview-url">
+                            saniacollection.com
+                          </span>
+                        </div>
+
+                        <iframe
+                          src="https://saniacollection.com/"
+                          title="Sania Collection Website Preview"
+                          loading="lazy"
+                          className="project-preview-frame"
+                        />
+                      </div>
+
+                      <ProjectArchitecture />
+                      <TechnicalChallenges />
+                      <ProjectDevelopmentStatus />
+                    </>
+                  )}
                 </div>
 
                 <span className="project-status">
@@ -481,6 +854,7 @@ export default function App() {
         </section>
 
         {/* SERVICES */}
+
         <section
           className="services-section reveal"
           id="services"
@@ -512,7 +886,10 @@ export default function App() {
                     {service.description}
                   </p>
 
-                  <a href="#contact" className="service-link">
+                  <a
+                    href="#contact"
+                    className="service-link"
+                  >
                     Discuss a project <Arrow />
                   </a>
                 </article>
@@ -521,58 +898,63 @@ export default function App() {
           </div>
         </section>
 
-        
-{/* CONTACT */}
-<section
-  className="contact-section section-wrap reveal"
-  id="contact"
->
-  <p className="eyebrow">05 — CONTACT</p>
+        {/* CONTACT */}
 
-  <div className="contact-status">
-    <span className="status-dot"></span>
-    OPEN TO DISCUSS PROJECTS
-  </div>
+        <section
+          className="contact-section section-wrap reveal"
+          id="contact"
+        >
+          <p className="eyebrow">05 — CONTACT</p>
 
-  <h2>
-    Have a project
-    <br />
-    in <span>mind?</span>
-  </h2>
+          <div className="contact-status">
+            <span className="status-dot"></span>
+            OPEN TO DISCUSS PROJECTS
+          </div>
 
-  <p className="muted contact-copy">
-    Punya ide website atau aplikasi?
-    Mari diskusikan dan bangun sesuatu yang bermanfaat bersama.
-  </p>
+          <h2>
+            Have a project
+            <br />
+            in <span>mind?</span>
+          </h2>
 
-  <div className="contact-email-card">
-    <div className="contact-email-info">
-      <span className="contact-email-label">EMAIL ADDRESS</span>
-      <span className="contact-email">
-        christianwijaya211107@gmail.com
-      </span>
-    </div>
+          <p className="muted contact-copy">
+            Punya ide website atau aplikasi?
+            Mari diskusikan dan bangun sesuatu yang bermanfaat bersama.
+          </p>
 
-    <Mail size={22} />
-  </div>
+          <div className="contact-email-card">
+            <div className="contact-email-info">
+              <span className="contact-email-label">
+                EMAIL ADDRESS
+              </span>
 
-  <a
-  className="button button-primary"
-  href="https://mail.google.com/mail/?view=cm&fs=1&to=christianwijaya211107@gmail.com&su=Project%20Inquiry"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <Mail size={17} />
-  Let's talk
-  <Arrow />
-</a>
-</section>
-</main>
+              <span className="contact-email">
+                christianwijaya211107@gmail.com
+              </span>
+            </div>
+
+            <Mail size={22} />
+          </div>
+
+          <a
+            className="button button-primary"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=christianwijaya211107@gmail.com&su=Project%20Inquiry"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Mail size={17} />
+            Let's talk
+            <Arrow />
+          </a>
+        </section>
+      </main>
 
       {/* FOOTER */}
+
       <footer className="site-footer section-wrap">
         <a className="brand" href="#home">
           <span className="brand-mark">C.</span>
+
           <span>
             CHRISTIAN<span className="brand-dot">/DEV</span>
           </span>

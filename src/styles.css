@@ -664,6 +664,8 @@ h2 span {
   display: grid;
   grid-template-columns: 55px 1fr 140px;
   gap: 25px;
+  min-width: 0;
+  width: 100%;
   padding: 32px 0;
   border-bottom: 1px solid var(--line);
   align-items: start;
@@ -684,6 +686,11 @@ h2 span {
 .project-type {
   color: #898994;
   font-size: 9px;
+}
+
+.project-main {
+  min-width: 0;
+  width: 100%;
 }
 
 .project-main h3 {
@@ -782,6 +789,39 @@ h2 span {
   color: var(--accent);
   border-color: var(--accent);
   background: rgba(199, 243, 107, .06);
+}
+
+/* Featured project live website link */
+
+.project-demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 12px 16px;
+  border: 1px solid rgba(199, 243, 107, .35);
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    transform .25s ease;
+}
+
+.project-demo-link:hover {
+  background: rgba(199, 243, 107, .09);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.project-demo-link svg {
+  transition: transform .25s ease;
+}
+
+.project-demo-link:hover svg {
+  transform: translate(3px, -3px);
 }
 
 /* Upcoming projects */
@@ -1030,13 +1070,22 @@ h2 span {
   opacity: 0;
   transform: translateY(28px);
   transition:
-    opacity .7s ease,
-    transform .7s ease;
+    opacity 0.7s ease,
+    transform 0.7s ease;
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Jika JavaScript tidak berjalan, konten tetap terlihat */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ========================================
@@ -1486,4 +1535,627 @@ button:focus-visible {
   .contact-email {
     font-size: 12px;
   }
+}
+/* Premium Sania Collection Preview */
+
+.project-preview {
+  margin-top: 28px;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(199, 243, 107, .22);
+  border-radius: 10px;
+  background: #111114;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, .25);
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease,
+    transform .3s ease;
+}
+
+.project-preview:hover {
+  border-color: rgba(199, 243, 107, .55);
+  box-shadow: 0 18px 50px rgba(199, 243, 107, .07);
+  transform: translateY(-3px);
+}
+
+.project-preview-header {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 15px;
+  border-bottom: 1px solid var(--line);
+  background: #151519;
+}
+
+.preview-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #777781;
+}
+
+.preview-dot:first-child {
+  background: #f07870;
+}
+
+.preview-dot:nth-child(2) {
+  background: #e8c36a;
+}
+
+.preview-dot:nth-child(3) {
+  background: #8ecb78;
+}
+
+.preview-url {
+  margin-left: 12px;
+  color: #92929d;
+  font: 10px var(--mono);
+}
+
+.project-preview-frame {
+  display: block;
+  width: 100%;
+  height: 480px;
+  border: 0;
+  background: white;
+}
+
+@media (max-width: 560px) {
+  .project-preview:hover {
+    transform: none;
+  }
+
+  .project-preview-frame {
+    height: 320px;
+  }
+}
+
+/* ========================================
+   PROJECT ARCHITECTURE
+======================================== */
+
+.project-architecture {
+  margin-top: 55px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(199, 243, 107, .055),
+      transparent 55%
+    ),
+    #111114;
+}
+
+.architecture-heading {
+  margin-bottom: 32px;
+}
+
+.architecture-heading > span,
+.architecture-backend > span,
+.architecture-database > span,
+.architecture-payment > span {
+  color: var(--accent);
+  font: 9px var(--mono);
+  letter-spacing: .13em;
+}
+
+.architecture-heading h4 {
+  margin: 12px 0 8px;
+  font-size: 23px;
+}
+
+.architecture-heading p,
+.architecture-card p,
+.architecture-backend p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* CLIENT APPLICATIONS */
+
+.architecture-clients {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.architecture-card {
+  padding: 19px 14px;
+  border: 1px solid #34343b;
+  border-radius: 8px;
+  background: #17171b;
+  transition:
+    border-color .25s ease,
+    transform .25s ease,
+    background .25s ease;
+}
+
+.architecture-card:hover {
+  border-color: var(--accent);
+  background: #1b1d17;
+  transform: translateY(-4px);
+}
+
+.architecture-card > span {
+  color: var(--accent);
+  font: 9px var(--mono);
+}
+
+.architecture-card h5 {
+  margin: 12px 0 6px;
+  font-size: 13px;
+}
+
+/* CONNECTORS */
+
+.architecture-connector {
+  height: 42px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  position: relative;
+}
+
+.architecture-connector span {
+  display: block;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(199, 243, 107, .15),
+    rgba(199, 243, 107, .8)
+  );
+}
+
+.architecture-connector.single {
+  justify-content: center;
+  height: 30px;
+}
+
+.architecture-connector.single span {
+  height: 100%;
+}
+
+/* BACKEND */
+
+.architecture-backend,
+.architecture-database,
+.architecture-payment {
+  text-align: center;
+  padding: 22px 16px;
+  border: 1px solid rgba(199, 243, 107, .3);
+  border-radius: 8px;
+  background: rgba(199, 243, 107, .045);
+  transition:
+    border-color .25s ease,
+    background .25s ease;
+}
+
+.architecture-backend:hover,
+.architecture-database:hover {
+  border-color: var(--accent);
+  background: rgba(199, 243, 107, .08);
+}
+
+.architecture-backend h5,
+.architecture-database h5,
+.architecture-payment h5 {
+  color: #f4f4f5;
+  margin: 10px 0 6px;
+  font-size: 14px;
+}
+
+/* DATABASE */
+
+.architecture-database {
+  border-color: rgba(199, 243, 107, .2);
+}
+
+/* PAYMENT */
+
+.architecture-payment {
+  margin-top: 16px;
+  border-color: #34343b;
+  background: #17171b;
+}
+
+.architecture-payment h5 {
+  color: var(--accent);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 560px) {
+  .project-architecture {
+    padding: 20px 14px;
+  }
+
+  .architecture-heading h4 {
+    font-size: 20px;
+  }
+
+  .architecture-clients {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .architecture-card {
+    padding: 15px;
+  }
+
+  .architecture-connector {
+    height: 24px;
+  }
+
+  .architecture-backend,
+  .architecture-database,
+  .architecture-payment {
+    padding: 18px 12px;
+  }
+}
+
+/* PROJECT FEATURE HIGHLIGHTS */
+
+.project-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.highlight-item {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .015);
+  transition:
+    border-color .25s ease,
+    transform .25s ease,
+    background .25s ease;
+}
+
+.highlight-item:hover {
+  border-color: rgba(199, 243, 107, .45);
+  background: rgba(199, 243, 107, .035);
+  transform: translateY(-3px);
+}
+
+.highlight-item > span {
+  color: var(--accent);
+  font: 9px var(--mono);
+  letter-spacing: .1em;
+}
+
+.highlight-item h4 {
+  margin: 13px 0 8px;
+  font-size: 14px;
+}
+
+.highlight-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+@media (max-width: 560px) {
+  .project-highlights {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .highlight-item {
+    padding: 17px;
+  }
+}
+
+/* ========================================
+   TECHNICAL CHALLENGES
+======================================== */
+
+.technical-challenges {
+  margin-top: 55px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(199, 243, 107, .045),
+      transparent 55%
+    ),
+    #111114;
+}
+
+.challenges-heading {
+  margin-bottom: 28px;
+}
+
+.challenges-heading > span {
+  color: var(--accent);
+  font: 9px var(--mono);
+  letter-spacing: .13em;
+}
+
+.challenges-heading h4 {
+  margin: 12px 0 8px;
+  font-size: 23px;
+}
+
+.challenges-heading p {
+  max-width: 480px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.challenges-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.challenge-card {
+  padding: 22px;
+  border: 1px solid #34343b;
+  border-radius: 8px;
+  background: #17171b;
+  transition:
+    border-color .25s ease,
+    transform .25s ease,
+    background .25s ease;
+}
+
+.challenge-card:hover {
+  border-color: rgba(199, 243, 107, .5);
+  background: #1b1d17;
+  transform: translateY(-3px);
+}
+
+.challenge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.challenge-top span:first-child {
+  color: var(--accent);
+  font: 11px var(--mono);
+}
+
+.challenge-top span:last-child {
+  color: var(--muted);
+  font: 9px var(--mono);
+  letter-spacing: .08em;
+  text-align: right;
+}
+
+.challenge-card h5 {
+  margin: 0 0 20px;
+  color: #f4f4f5;
+  font-size: 16px;
+}
+
+.challenge-section {
+  padding: 14px 16px;
+  border-left: 2px solid #55555e;
+  background: rgba(255, 255, 255, .02);
+}
+
+.challenge-section.solution {
+  margin-top: 10px;
+  border-left-color: var(--accent);
+  background: rgba(199, 243, 107, .035);
+}
+
+.challenge-section span {
+  color: var(--muted);
+  font: 9px var(--mono);
+  letter-spacing: .1em;
+}
+
+.challenge-section.solution span {
+  color: var(--accent);
+}
+
+.challenge-section p {
+  margin: 8px 0 0;
+  color: #c5c5cc;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+@media (max-width: 560px) {
+  .technical-challenges {
+    margin-top: 35px;
+    padding: 20px 14px;
+  }
+
+  .challenges-heading h4 {
+    font-size: 20px;
+  }
+
+  .challenge-card {
+    padding: 17px;
+  }
+
+  .challenge-card h5 {
+    font-size: 14px;
+  }
+
+  .challenge-section {
+    padding: 12px;
+  }
+}
+
+/* ========================================
+   PROJECT DEVELOPMENT STATUS
+======================================== */
+
+.development-status {
+  margin-top: 35px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(199, 243, 107, .04),
+      transparent 45%
+    ),
+    #111114;
+}
+
+.development-heading {
+  margin-bottom: 25px;
+}
+
+.development-heading > span {
+  color: var(--accent);
+  font: 9px var(--mono);
+  letter-spacing: .13em;
+}
+
+.development-heading h4 {
+  margin: 12px 0 8px;
+  font-size: 23px;
+}
+
+.development-heading p {
+  max-width: 480px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.development-list {
+  display: grid;
+  gap: 10px;
+}
+
+.development-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid #303037;
+  border-radius: 8px;
+  background: #17171b;
+  transition: border-color .25s ease, transform .25s ease;
+}
+
+.development-item:hover {
+  border-color: rgba(199, 243, 107, .4);
+  transform: translateY(-2px);
+}
+
+.development-number {
+  color: var(--accent);
+  font: 11px var(--mono);
+}
+
+.development-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.development-info h5 {
+  margin: 0 0 7px;
+  color: #f4f4f5;
+  font-size: 13px;
+}
+
+.development-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.development-badge {
+  flex-shrink: 0;
+  padding: 7px 9px;
+  border: 1px solid rgba(199, 243, 107, .25);
+  border-radius: 4px;
+  color: var(--accent);
+  font: 8px var(--mono);
+  letter-spacing: .04em;
+}
+
+.development-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 9px var(--mono);
+  letter-spacing: .08em;
+}
+
+.development-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(199, 243, 107, .5);
+}
+
+@media (max-width: 560px) {
+  .development-status {
+    margin-top: 25px;
+    padding: 20px 14px;
+  }
+
+  .development-heading h4 {
+    font-size: 20px;
+  }
+
+  .development-item {
+    align-items: flex-start;
+    gap: 11px;
+    padding: 15px 11px;
+  }
+
+  .development-info h5 {
+    font-size: 12px;
+  }
+
+  .development-info p {
+    font-size: 9px;
+  }
+
+  .development-badge {
+    max-width: 83px;
+    text-align: center;
+    line-height: 1.5;
+    font-size: 7px;
+  }
+}
+
+/* PROJECT LAYOUT SAFETY FIX */
+
+.project-featured {
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.project-preview {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.project-preview-frame {
+  max-width: 100%;
 }
