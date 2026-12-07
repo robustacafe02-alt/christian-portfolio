@@ -1660,11 +1660,14 @@ button:focus-visible {
 
 .architecture-clients {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
+  width: 100%;
+  min-width: 0;
 }
 
 .architecture-card {
+  min-width: 0;
   padding: 19px 14px;
   border: 1px solid #34343b;
   border-radius: 8px;
@@ -1689,6 +1692,13 @@ button:focus-visible {
 .architecture-card h5 {
   margin: 12px 0 6px;
   font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.architecture-card p {
+  overflow-wrap: break-word;
+  line-height: 1.7;
 }
 
 /* CONNECTORS */
